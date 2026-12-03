@@ -1,0 +1,260 @@
+:root {
+  --paper: #edf1e9;
+  --paper-light: #f3f6ee;
+  --ink: #22382b;
+  --ink-soft: #4c6656;
+  --jade-deep: #5f8169;
+  --font-title: "Kaiti SC", "STKaiti", "KaiTi", "LXGW WenKai", "Noto Serif SC", serif;
+  --font-body: "Songti SC", "STSong", "SimSun", "Noto Serif SC", "Source Han Serif SC", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(140% 110% at 72% -10%, var(--paper-light) 0%, var(--paper) 42%, #e6ede2 78%, #e1e9dd 100%);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #c9dbcb;
+  color: #1e3126;
+}
+
+:focus-visible {
+  outline: 2px solid var(--jade-deep);
+  outline-offset: 4px;
+}
+
+/* 背景：纸纹与墨晕 */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 58% 42% 55% 45% / 46% 54% 44% 56%;
+  filter: blur(48px);
+  opacity: var(--o, 1);
+  animation: bloom 1.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.blob--1 {
+  top: -16vmax;
+  right: -14vmax;
+  width: 62vmax;
+  height: 58vmax;
+  background: radial-gradient(circle at 42% 38%, rgba(139, 169, 144, 0.62), rgba(139, 169, 144, 0) 68%);
+}
+
+.blob--2 {
+  --o: 0.85;
+  top: 22vmax;
+  right: 2vmax;
+  width: 46vmax;
+  height: 42vmax;
+  border-radius: 45% 55% 60% 40% / 55% 45% 58% 42%;
+  background: radial-gradient(circle at 50% 50%, rgba(95, 129, 105, 0.48), rgba(95, 129, 105, 0) 66%);
+  animation-delay: 0.18s;
+}
+
+.blob--3 {
+  --o: 0.7;
+  bottom: -20vmax;
+  left: -16vmax;
+  width: 46vmax;
+  height: 40vmax;
+  background: radial-gradient(circle at 50% 50%, rgba(176, 198, 176, 0.5), rgba(176, 198, 176, 0) 70%);
+  animation-delay: 0.3s;
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+/* 版面：右上竖排标题，左下正文 */
+.page {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 3.5vw, 3rem) clamp(1.5rem, 5vw, 5rem);
+}
+
+.title {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  align-self: start;
+  margin: 0;
+  writing-mode: vertical-rl;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: clamp(2.3rem, min(6.2vw, 7vh), 4rem);
+  line-height: 1;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  -webkit-text-stroke: 0.8px currentColor;
+  animation: settle 1s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: 0.3s;
+}
+
+.intro {
+  grid-column: 1;
+  grid-row: 3;
+  justify-self: start;
+  align-self: end;
+  max-width: 23em;
+  animation: settle 1s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: 0.45s;
+}
+
+.intro p {
+  margin: 0;
+  font-size: clamp(1rem, 0.55vw + 0.9rem, 1.15rem);
+  line-height: 2.05;
+  letter-spacing: 0.04em;
+  text-indent: 2em;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.seal {
+  grid-column: 2;
+  grid-row: 3;
+  justify-self: end;
+  align-self: end;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 0.45rem;
+  border-radius: 2px;
+  background: var(--jade-deep);
+  box-shadow: inset 0 0 0 1.5px rgba(243, 246, 238, 0.22);
+  color: var(--paper-light);
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  line-height: 1;
+  letter-spacing: 0;
+  text-indent: 0;
+  transform: rotate(-3deg);
+  animation: settle 1s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: 0.6s;
+}
+
+@keyframes bloom {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* 点击纸面时晕开的墨滴 */
+.ink-drop {
+  position: fixed;
+  top: var(--y);
+  left: var(--x);
+  z-index: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(58, 88, 67, 0.5) 0%, rgba(58, 88, 67, 0.22) 42%, rgba(58, 88, 67, 0) 70%);
+  filter: blur(2px);
+  transform: translate(-50%, -50%) scale(0.25);
+  animation: ink-drop 1.15s cubic-bezier(0.16, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes ink-drop {
+  0% {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(0.25);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(9);
+  }
+}
+
+@media (max-width: 720px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: clamp(2.5rem, 9vw, 4rem);
+  }
+
+  .title {
+    grid-column: 1;
+    writing-mode: horizontal-tb;
+    justify-self: start;
+    font-size: clamp(2.2rem, 12vw, 3.4rem);
+    line-height: 1.15;
+    letter-spacing: 0.08em;
+  }
+
+  .intro {
+    grid-column: 1;
+  }
+
+  .seal {
+    grid-column: 1;
+    grid-row: 4;
+    justify-self: start;
+    margin-top: 1.5rem;
+    margin-bottom: 0;
+  }
+
+  .blob--1 {
+    top: -22vmax;
+    right: -24vmax;
+  }
+
+  .blob--2 {
+    top: 30vmax;
+    right: -18vmax;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
